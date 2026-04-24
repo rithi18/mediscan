@@ -1,0 +1,55 @@
+/* PAGE */
+.rewards-page {
+  padding: 20px;
+  color: #22c55e;
+}
+
+/* CARDS */
+.coins-card,
+.offers-card,
+.history-card {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* COINS */
+.coins-card h2 {
+  font-size: 26px;
+}
+
+/* OFFERS */
+.offers-card ul {
+  margin: 10px 0;
+}
+
+.offers-card li {
+  margin-bottom: 6px;
+}
+
+/* BUTTON */
+.redeem-btn {
+  background: gold;
+  color: black;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.redeem-btn:hover {
+  background: #facc15;
+}
+
+/* HISTORY */
+.history-item {
+  border-top: 1px solid #1f2937;
+  padding: 10px 0;
+}
+
+.history-item span {
+  font-size: 12px;
+  opacity: 0.6;
+}

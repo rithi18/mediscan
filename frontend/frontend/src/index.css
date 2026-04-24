@@ -1,0 +1,40 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* THEME VARIABLES */
+:root {
+  --bg-main: #0F172A;
+  --bg-card: #1E293B;
+  --bg-sidebar: #020617;
+
+  --text-main: #04070a;
+  --text-muted: #030608;
+
+  --green: #22C55E;
+  --green-light: #4ADE80;
+  --danger: #EF4444;
+  --warning: #FACC15;
+  --blue: #3B82F6;
+
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+
+/* MAIN WRAPPER */
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 40px;
+  background-color: #0F172A;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0F172A;
+  color: #111b30;
+}

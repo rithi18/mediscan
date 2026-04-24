@@ -1,0 +1,77 @@
+.scan-zone {
+  border: 2px dashed #ccc;
+  padding: 40px;
+  text-align: center;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+}
+
+.scan-zone.dragging {
+  border-color: #22c55e;
+}
+
+.scan-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.scan-title {
+  font-weight: 600;
+}
+
+.scan-sub {
+  font-size: 13px;
+  color: #666;
+
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* CENTER WHOLE CONFIRM SECTION */
+.confirm-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* CENTER IMAGE */
+.confirm-center img {
+  max-width: 250px;
+  border-radius: 10px;
+}
+
+/* CENTER FORM CARD */
+.confirm-center .card {
+  width: 50%;
+  max-width: 100px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.empty-state {
+  text-align: center;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  margin-bottom: 20px;
+}
+

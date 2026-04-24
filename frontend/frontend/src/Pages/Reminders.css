@@ -1,0 +1,59 @@
+/* PAGE */
+.reminders-page {
+  padding: 20px;
+  text-align: left;
+  color: #22c55e;
+}
+
+/* TITLE */
+.reminders-page h1 {
+  margin-bottom: 20px;
+}
+
+/* GRID */
+.reminder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.reminder-card {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  border-left: 5px solid red;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+/* HOVER */
+.reminder-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+}
+
+/* TYPE */
+.type {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* WARNING */
+.warning {
+  margin-top: 10px;
+  color: #ef4444;
+  font-weight: bold;
+}
+
+/* ACTION */
+.action {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* NO DATA */
+.no-data {
+  opacity: 0.7;
+}

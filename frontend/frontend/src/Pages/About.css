@@ -1,0 +1,46 @@
+.about-page {
+  padding: 30px;
+  text-align: center;
+  color: #22c55e;
+}
+
+/* TITLE */
+.about-page h1 {
+  margin-bottom: 20px;
+}
+
+/* CARD */
+.about-card {
+  background: #0f172a;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #1f2937;
+  max-width: 700px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+
+/* FEATURES */
+.about-features {
+  background: #0f172a;
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid #1f2937;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-features ul {
+  text-align: left;
+  margin-top: 10px;
+}
+
+.about-features li {
+  margin-bottom: 8px;
+}
+
+/* FOOTER */
+.about-footer {
+  margin-top: 20px;
+  opacity: 0.7;
+}

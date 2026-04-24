@@ -1,0 +1,63 @@
+/* PAGE */
+.delivery-page {
+  padding: 20px;
+  color: #22c55e;
+}
+
+/* GRID */
+.delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.delivery-card {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  padding: 20px;
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.delivery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+}
+
+/* STATUS COLORS */
+.status {
+  font-weight: bold;
+}
+
+.status[data-status="Out for Delivery"] {
+  color: #f59e0b;
+}
+
+.status[data-status="Packed"] {
+  color: #3b82f6;
+}
+
+.status[data-status="Delivered"] {
+  color: #22c55e;
+}
+
+/* CALL BUTTON */
+.call-btn {
+  margin-top: 10px;
+  background: #22c55e;
+  color: black;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* MAP */
+.map {
+  width: 100%;
+  height: 150px;
+  border: none;
+  border-radius: 10px;
+  margin: 10px 0;
+}
