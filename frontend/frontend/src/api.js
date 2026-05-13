@@ -1,6 +1,13 @@
-export const API = {
-  get: async () => ({ data: { data: [] } }),
-  post: async () => ({ data: { data: {} } }),
-  put: async () => ({ data: { data: {} } }),
-  delete: async () => ({ data: {} }),
-};
+import axios from 'axios';
+
+export const API = axios.create({
+  baseURL: '/api',
+});
+
+API.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});

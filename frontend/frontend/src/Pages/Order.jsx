@@ -1,71 +1,83 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { API } from "../api";
 import "./Order.css";
 
 export default function Order() {
   const [orderHistory, setOrderHistory] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
+  useEffect(() => {
+    fetchOrders();
+  }, []);
+
+  const fetchOrders = async () => {
+    setLoading(true);
+    try {
+      const res = await API.get("/orders");
+      // Optionally reverse so newest orders show first
+      setOrderHistory(res.data.reverse());
+    } catch (err) {
+      console.error(err);
+      setError("Failed to load orders");
+    } finally {
+      setLoading(false);
+    }
+  };
   const meds = [
     {
       _id: "1",
       name: "Metformin",
       type: "Sugar Tablet",
-      remaining: 1,
       image: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png"
     },
     {
       _id: "2",
       name: "Atenolol",
       type: "BP Tablet",
-      remaining: 2,
       image: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png"
     },
     {
       _id: "6",
       name: "Dapagliflozin",
       type: "Sugar Tablet",
-      remaining: 2,
       image: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png"
     },
     {
       _id: "7",
       name: "Lisinopril",
       type: "BP Tablet",
-      remaining: 1,
       image: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png"
     },
     {
       _id: "8",
       name: "Cough Syrup",
       type: "Liquid",
-      remaining: 2,
       image: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png"
     },
     {
       _id: "9",
       name: "Crocin Drops",
       type: "Children",
-      remaining: 1,
       image: "https://cdn-icons-png.flaticon.com/512/4320/4320371.png"
     },
     {
       _id: "10",
       name: "Dog Deworming",
       type: "Veterinary",
-      remaining: 2,
       image: "https://cdn-icons-png.flaticon.com/512/616/616408.png"
     }
   ];
 
-  const handleOrder = (med) => {
-    const now = new Date();
-
-    const newOrder = {
-      ...med,
-      time: now.toLocaleTimeString(),
-      date: now.toLocaleDateString(),
-    };
-
-    setOrderHistory((prev) => [newOrder, ...prev]);
+  const handleOrder = async (med) => {
+    try {
+      await API.post("/orders", { name: med.name, quantity: 1 });
+      alert(`Successfully ordered ${med.name}!`);
+      fetchOrders(); // Refresh order history
+    } catch (err) {
+      console.error("Order failed:", err);
+      alert("Failed to place order. Please try again.");
+    }
   };
 
   return (
@@ -83,7 +95,6 @@ export default function Order() {
 
             <h3>{m.name}</h3>
             <p>{m.type}</p>
-            <p>⚠️ {m.remaining} left</p>
 
             <button
               className="order-btn"
@@ -100,14 +111,16 @@ export default function Order() {
       <div className="order-sidebar">
         <h3>🧾 Order History</h3>
 
-        {orderHistory.length === 0 ? (
+        {loading && <p>Loading orders...</p>}
+        {error && <p className="error">{error}</p>}
+
+        {!loading && !error && orderHistory.length === 0 ? (
           <p>No orders yet</p>
         ) : (
-          orderHistory.map((o, i) => (
-            <div key={i} className="history-item">
-              <p>{o.name}</p>
-              <p>{o.date}</p>
-              <p>{o.time}</p>
+          !loading && orderHistory.map((o, i) => (
+            <div key={o.id || i} className="history-item">
+              <p><strong>{o.name}</strong></p>
+              <p>Qty: {o.quantity}</p>
             </div>
           ))
         )}

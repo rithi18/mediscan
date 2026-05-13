@@ -1,38 +1,152 @@
+/* ===========================
+   PAGE TITLE
+=========================== */
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #22c55e;
+  margin-bottom: 20px;
+}
+
+/* ===========================
+   UPLOAD / DROP ZONE
+=========================== */
 .scan-zone {
-  border: 2px dashed #ccc;
-  padding: 40px;
+  border: 2px dashed #22c55e55;
+  padding: 48px 40px;
   text-align: center;
-  border-radius: 12px;
-  background: white;
+  border-radius: 14px;
+  background: #0f172a;
   cursor: pointer;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 14px;
+}
+
+.scan-zone:hover {
+  border-color: #22c55e;
+  background: #0f172aee;
 }
 
 .scan-zone.dragging {
   border-color: #22c55e;
+  background: #14532d22;
 }
 
-.scan-icon {
-  font-size: 40px;
-  margin-bottom: 10px;
-}
-
-.scan-title {
-  font-weight: 600;
-}
-
-.scan-sub {
-  font-size: 13px;
-  color: #666;
-
-}
-
+/* ===========================
+   CARD (generic)
+=========================== */
 .card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  color: #e2e8f0;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  margin-bottom: 18px;
 }
 
-/* CENTER WHOLE CONFIRM SECTION */
+.card h3 {
+  color: #22c55e;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #cbd5e1;
+  margin: 6px 0;
+  font-size: 0.9rem;
+}
+
+.card p b {
+  color: #e2e8f0;
+}
+
+/* ===========================
+   MANUAL FORM
+=========================== */
+.manual-form {
+  max-width: 480px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.form-input {
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid #1f2937;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
+  color: #4b5563;
+}
+
+.form-input:focus {
+  border-color: #22c55e;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.btn-primary {
+  background: #0f172a;
+  border: 1px solid #22c55e;
+  color: #22c55e;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  margin-top: 4px;
+}
+
+.btn-primary:hover {
+  background: #22c55e;
+  color: #000;
+}
+
+.btn-danger {
+  background: #0f172a;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  margin-left: 10px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-danger:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* ===========================
+   SCANNING / CONFIRM
+=========================== */
 .confirm-center {
   display: flex;
   flex-direction: column;
@@ -40,38 +154,84 @@
   gap: 20px;
 }
 
-/* CENTER IMAGE */
 .confirm-center img {
   max-width: 250px;
   border-radius: 10px;
 }
 
-/* CENTER FORM CARD */
-.confirm-center .card {
-  width: 50%;
-  max-width: 100px;
+/* ===========================
+   SAVED MEDICINES LIST
+=========================== */
+.saved-list {
+  margin-top: 28px;
 }
 
-.form-group {
+.saved-list-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #22c55e;
+  margin-bottom: 14px;
+}
+
+.saved-item {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
 }
 
-.form-input {
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ddd;
+.saved-item:hover {
+  border-color: #22c55e55;
 }
 
+.saved-item-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.saved-item-info {
+  flex: 1;
+}
+
+.saved-item-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  margin: 0 0 4px 0;
+}
+
+.saved-item-detail {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 2px 0;
+}
+
+/* ===========================
+   MISC
+=========================== */
 .empty-state {
   text-align: center;
+  color: #4b5563;
 }
 
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-  margin-bottom: 20px;
+.fade-in {
+  animation: fadeIn 0.3s ease;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

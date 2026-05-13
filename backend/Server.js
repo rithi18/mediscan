@@ -16,12 +16,10 @@ import medicineRoutes from "./routes/medicineRoutes.js";
 
 dotenv.config();
 
-const app = express(); // ✅ MUST BE FIRST
+const app = express();
 const upload = multer({ dest: "uploads/" });
 
-/* =========================
-   📷 IMAGE SCAN ROUTE
-========================= */
+
 app.post("/api/scan", upload.single("image"), (req, res) => {
   try {
     // 🔥 TEMP: fake detection
@@ -68,7 +66,7 @@ const options = {
     ],
   },
 
-   apis: ["./routes/*.js"], // 👈 reads all route swagger comments
+  apis: ["./routes/*.js"], // 👈 reads all route swagger comments
 };
 
 const specs = swaggerJsDoc(options);
@@ -79,7 +77,7 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
 /* =========================
    🚀 ROUTES
 ========================= */
-app.use("/api/auth", authRoutes); 
+app.use("/api/auth", authRoutes);
 app.use("/api/family", familyRoutes);
 app.use("/api/medicine", medicineRoutes);
 app.use("/api/orders", orderRoutes);
@@ -88,7 +86,6 @@ app.use("/api/scan", scanRoutes);
 app.use("/api/medicines", verifyToken, medicineRoutes);
 app.use("/api/family", verifyToken, familyRoutes);
 app.use("/api/orders", verifyToken, orderRoutes);
-app.use("/api/scan", verifyToken, scanRoutes);
 /* =========================
    🧪 TEST ROUTE
 ========================= */

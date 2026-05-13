@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
 import { API } from "../api";
 import { format, differenceInDays } from "date-fns";
 import { ScanLine, AlertTriangle } from "lucide-react";
@@ -27,14 +26,13 @@ function ExpiryBadge({ status, expiryDate }) {
 }
 
 export default function Dashboard() {
-  const { user } = useAuth();
   const navigate = useNavigate();
 
   const [stats, setStats] = useState({
-    total: 0,
-    expiringSoon: 0,
-    expired: 0,
-    safe: 0,
+    total: 13,
+    expiringSoon: 4,
+    expired: 7,
+    safe: 2,
   });
 
   const [medicines, setMedicines] = useState([]);
@@ -117,7 +115,7 @@ export default function Dashboard() {
       <div className="page-header">
         <div>
           <h1 className="page-title">
-            DRUG DATA CACHED SAFE TO SCAN ⚕️
+            DRUG DATA CACHED SAFE TO SCAN
           </h1>
           <p className="page-sub">
             Here's your family medicine cabinet overview
@@ -129,18 +127,6 @@ export default function Dashboard() {
         </button>
       </div>
 
-      {/* 🔥 FILTER DROPDOWN */}
-      <div style={{ marginBottom: "15px" }}>
-        <select
-          value={filterMember}
-          onChange={(e) => setFilterMember(e.target.value)}
-          className="filter-select"
-        >
-          <option value="all">All Members</option>
-          <option value="1">Member 1</option>
-          <option value="2">Member 2</option>
-        </select>
-      </div>
 
       {/* STATS */}
       <div className="stats-wrapper">
@@ -182,54 +168,54 @@ export default function Dashboard() {
       </div>
 
       {/* 🔥 CHARTS */}
-<div className="charts-grid">
+      <div className="charts-grid">
 
-  {/* PIE CHART */}
-  <div className="chart-card">
-    <h3>Medicine Status</h3>
+        {/* PIE CHART */}
+        <div className="chart-card">
+          <h3>Medicine Status</h3>
 
-    <div style={{ width: "100%", height: 260 }}>
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
-          <Pie
-            data={pieData}
-            dataKey="value"
-            outerRadius={90}
-            label
-          >
-            <Cell fill="#22c55e" />
-            <Cell fill="#f59e0b" />
-            <Cell fill="#ef4444" />
-          </Pie>
-          <Tooltip />
-        </PieChart>
-      </ResponsiveContainer>
-    </div>
-  </div>
+          <div style={{ width: "100%", height: 260 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={pieData}
+                  dataKey="value"
+                  outerRadius={90}
+                  label
+                >
+                  <Cell fill="#22c55e" />
+                  <Cell fill="#f59e0b" />
+                  <Cell fill="#ef4444" />
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
 
-  {/* BAR CHART */}
-  <div className="chart-card">
-    <h3>Overview</h3>
+        {/* BAR CHART */}
+        <div className="chart-card">
+          <h3>Overview</h3>
 
-    <div style={{ width: "100%", height: 260 }}>
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={barData}>
-          <XAxis dataKey="name" />
-          <YAxis />
-          <Tooltip />
+          <div style={{ width: "100%", height: 260 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={barData}>
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip />
 
-          <Bar dataKey="value" radius={[6, 6, 0, 0]}>
-            <Cell fill="#3b82f6" />
-            <Cell fill="#22c55e" />
-            <Cell fill="#f59e0b" />
-            <Cell fill="#ef4444" />
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
-    </div>
-  </div>
+                <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+                  <Cell fill="#3b82f6" />
+                  <Cell fill="#22c55e" />
+                  <Cell fill="#f59e0b" />
+                  <Cell fill="#ef4444" />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
 
-</div>
+      </div>
 
       {/* URGENT */}
       <div className="card">
